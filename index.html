@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absensi Wiraswasta - Sistem Kehadiran Digital</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            max-width: 1200px;
+            width: 100%;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .absensi-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .absensi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-title {
+            font-size: 1.3em;
+            color: #333;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icon {
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .riwayat-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .riwayat-title {
+            font-size: 1.3em;
+            color: #333;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .riwayat-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .riwayat-table th, .riwayat-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e1e5e9;
+        }
+
+        .riwayat-table th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            font-weight: 600;
+        }
+
+        .riwayat-table tr:hover {
+            background: #f8f9ff;
+        }
+
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+
+        .status-masuk {
+            background: #e8f5e8;
+            color: #2e7d2e;
+        }
+
+        .status-keluar {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-istirahat {
+            background: #e2e3f1;
+            color: #5a6570;
+        }
+
+        .current-time {
+            text-align: center;
+            font-size: 1.2em;
+            color: #667eea;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-weight: 500;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-info {
+            background: #cce7ff;
+            color: #004085;
+            border: 1px solid #99d6ff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏢 Absensi Wiraswasta</h1>
+            <p>Sistem kehadiran digital untuk pengelolaan waktu kerja yang efektif</p>
+        </div>
+
+        <div class="current-time" id="currentTime"></div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" id="totalHariKerja">0</div>
+                <div class="stat-label">Hari Kerja Bulan Ini</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalJamKerja">0 jam</div>
+                <div class="stat-label">Total Jam Kerja Bulan Ini</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="rataRataJam">0 jam</div>
+                <div class="stat-label">Rata-rata Jam/Hari</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="statusHariIniStat">-</div>
+                <div class="stat-label">Status Hari Ini</div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="absensi-card">
+                <h3 class="card-title">
+                    <span class="icon">⏰</span>
+                    Absensi Harian
+                </h3>
+                
+                <div class="form-group">
+                    <label for="namaKaryawan">Nama:</label>
+                    <input type="text" id="namaKaryawan" placeholder="Masukkan nama Anda">
+                </div>
+
+                <div class="form-group">
+                    <label for="jenisAbsensi">Jenis Absensi:</label>
+                    <select id="jenisAbsensi">
+                        <option value="masuk">Masuk Kerja</option>
+                        <option value="istirahat_keluar">Keluar Istirahat</option>
+                        <option value="istirahat_masuk">Masuk Istirahat</option>
+                        <option value="pulang">Pulang Kerja</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="keterangan">Keterangan (Opsional):</label>
+                    <textarea id="keterangan" rows="3" placeholder="Tambahkan catatan jika diperlukan..."></textarea>
+                </div>
+
+                <button class="btn" onclick="submitAbsensi()">📝 Catat Absensi</button>
+
+                <div id="absensiAlert"></div>
+            </div>
+
+            <div class="absensi-card">
+                <h3 class="card-title">
+                    <span class="icon">📊</span>
+                    Status Hari Ini
+                </h3>
+                
+                <div id="statusHariIni">
+                    <p style="text-align: center; color: #666; margin: 40px 0;">
+                        Belum ada absensi hari ini
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="riwayat-section">
+            <h3 class="riwayat-title">
+                <span class="icon">📋</span>
+                Riwayat Absensi
+            </h3>
+            
+            <div style="margin-bottom: 20px;">
+                <input type="date" id="filterTanggal" style="padding: 10px; border-radius: 5px; border: 1px solid #ddd; margin-right: 10px;">
+                <button onclick="filterRiwayat()" style="padding: 10px 20px; background: #667eea; color: white; border: none; border-radius: 5px; cursor: pointer;">Filter</button>
+                <button onclick="exportData()" style="padding: 10px 20px; background: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer; margin-left: 10px;">📥 Export CSV</button>
+            </div>
+
+            <table class="riwayat-table">
+                <thead>
+                    <tr>
+                        <th>Tanggal</th>
+                        <th>Nama</th>
+                        <th>Waktu</th>
+                        <th>Jenis</th>
+                        <th>Keterangan</th>
+                    </tr>
+                </thead>
+                <tbody id="riwayatBody">
+                    <!-- Data akan diisi oleh JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Data storage (dalam aplikasi nyata, ini akan menggunakan database)
+        let absensiData = JSON.parse(localStorage.getItem('absensiData')) || [];
+        
+        // Update waktu real-time
+        function updateTime() {
+            const now = new Date();
+            const options = {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            };
+            document.getElementById('currentTime').textContent = now.toLocaleDateString('id-ID', options);
+        }
+
+        // Update setiap detik
+        setInterval(updateTime, 1000);
+        updateTime();
+
+        // Submit absensi
+        function submitAbsensi() {
+            const nama = document.getElementById('namaKaryawan').value.trim();
+            const jenis = document.getElementById('jenisAbsensi').value;
+            const keterangan = document.getElementById('keterangan').value.trim();
+            
+            if (!nama) {
+                showAlert('Nama harus diisi!', 'error');
+                return;
+            }
+
+            const now = new Date();
+            const absensi = {
+                id: Date.now(),
+                nama: nama,
+                tanggal: now.toLocaleDateString('id-ID'),
+                waktu: now.toLocaleTimeString('id-ID'),
+                jenis: jenis,
+                keterangan: keterangan,
+                timestamp: now.getTime()
+            };
+
+            absensiData.push(absensi);
+            localStorage.setItem('absensiData', JSON.stringify(absensiData));
+
+            showAlert(`Absensi ${getJenisText(jenis)} berhasil dicatat pada ${absensi.waktu}`, 'success');
+            
+            // Reset form
+            document.getElementById('keterangan').value = '';
+            
+            // Update displays
+            updateRiwayat();
+            updateStatusHariIni();
+            updateStats();
+        }
+
+        // Tampilkan alert
+        function showAlert(message, type) {
+            const alertDiv = document.getElementById('absensiAlert');
+            alertDiv.innerHTML = `<div class="alert alert-${type === 'success' ? 'success' : 'info'}">${message}</div>`;
+            setTimeout(() => {
+                alertDiv.innerHTML = '';
+            }, 3000);
+        }
+
+        // Konversi jenis absensi ke teks
+        function getJenisText(jenis) {
+            const jenisMap = {
+                'masuk': 'Masuk Kerja',
+                'istirahat_keluar': 'Keluar Istirahat',
+                'istirahat_masuk': 'Masuk Istirahat',
+                'pulang': 'Pulang Kerja'
+            };
+            return jenisMap[jenis] || jenis;
+        }
+
+        // Update riwayat absensi
+        function updateRiwayat() {
+            const tbody = document.getElementById('riwayatBody');
+            tbody.innerHTML = '';
+            
+            // Urutkan data terbaru dulu
+            const sortedData = [...absensiData].sort((a, b) => b.timestamp - a.timestamp);
+            
+            sortedData.forEach(item => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${item.tanggal}</td>
+                    <td>${item.nama}</td>
+                    <td>${item.waktu}</td>
+                    <td><span class="status-badge status-${item.jenis.split('_')[0]}">${getJenisText(item.jenis)}</span></td>
+                    <td>${item.keterangan || '-'}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Update status hari ini
+        function updateStatusHariIni() {
+            const today = new Date().toLocaleDateString('id-ID');
+            const todayData = absensiData.filter(item => item.tanggal === today);
+            
+            const statusDiv = document.getElementById('statusHariIni');
+            
+            // Update status di statistik card
+            const statusStatDiv = document.getElementById('statusHariIniStat');
+            
+            if (todayData.length === 0) {
+                statusDiv.innerHTML = '<p style="text-align: center; color: #666; margin: 40px 0;">Belum ada absensi hari ini</p>';
+                statusStatDiv.textContent = 'Belum Absen';
+                return;
+            }
+            
+            // Tentukan status berdasarkan absensi terakhir
+            const lastAbsensi = todayData[todayData.length - 1];
+            let currentStatus = '';
+            
+            switch(lastAbsensi.jenis) {
+                case 'masuk':
+                    currentStatus = 'Sedang Kerja';
+                    break;
+                case 'istirahat_keluar':
+                    currentStatus = 'Istirahat';
+                    break;
+                case 'istirahat_masuk':
+                    currentStatus = 'Sedang Kerja';
+                    break;
+                case 'pulang':
+                    currentStatus = 'Sudah Pulang';
+                    break;
+                default:
+                    currentStatus = 'Unknown';
+            }
+            
+            statusStatDiv.textContent = currentStatus;
+            
+            // Hitung jam kerja hari ini
+            const masuk = todayData.find(item => item.jenis === 'masuk');
+            const pulang = todayData.find(item => item.jenis === 'pulang');
+            let jamKerjaHariIni = 0;
+            
+            if (masuk) {
+                const waktuMasuk = masuk.waktu;
+                let waktuHitung = pulang ? pulang.waktu : new Date().toLocaleTimeString('id-ID');
+                
+                const [jamMasuk, menitMasuk] = waktuMasuk.split(':').map(Number);
+                const [jamHitung, menitHitung] = waktuHitung.split(':').map(Number);
+                
+                let totalMenitMasuk = jamMasuk * 60 + menitMasuk;
+                let totalMenitHitung = jamHitung * 60 + menitHitung;
+                
+                if (totalMenitHitung > totalMenitMasuk) {
+                    jamKerjaHariIni = (totalMenitHitung - totalMenitMasuk) / 60;
+                    
+                    // Kurangi waktu istirahat
+                    const istirahatKeluar = todayData.find(item => item.jenis === 'istirahat_keluar');
+                    const istirahatMasuk = todayData.find(item => item.jenis === 'istirahat_masuk');
+                    
+                    if (istirahatKeluar && istirahatMasuk) {
+                        const [jamIstirahatKeluar, menitIstirahatKeluar] = istirahatKeluar.waktu.split(':').map(Number);
+                        const [jamIstirahatMasuk, menitIstirahatMasuk] = istirahatMasuk.waktu.split(':').map(Number);
+                        
+                        const durasiIstirahat = ((jamIstirahatMasuk * 60 + menitIstirahatMasuk) - (jamIstirahatKeluar * 60 + menitIstirahatKeluar)) / 60;
+                        
+                        if (durasiIstirahat > 0) {
+                            jamKerjaHariIni -= durasiIstirahat;
+                        }
+                    }
+                }
+            }
+            
+            let statusHTML = `
+                <div style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 20px; border-radius: 10px; margin-bottom: 20px; text-align: center;">
+                    <h4 style="margin: 0; font-size: 1.2em;">Status: ${currentStatus}</h4>
+                    <p style="margin: 10px 0 0 0; font-size: 1em;">Jam Kerja Hari Ini: <strong>${jamKerjaHariIni.toFixed(1)} jam</strong></p>
+                </div>
+            `;
+            
+            todayData.forEach(item => {
+                statusHTML += `
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin: 15px 0; padding: 15px; background: #f8f9ff; border-radius: 10px;">
+                        <div>
+                            <strong>${getJenisText(item.jenis)}</strong>
+                            <br><small style="color: #666;">${item.keterangan || 'Tidak ada keterangan'}</small>
+                        </div>
+                        <div style="text-align: right;">
+                            <strong style="color: #667eea;">${item.waktu}</strong>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            statusDiv.innerHTML = statusHTML;
+        }
+
+        // Update statistik
+        function updateStats() {
+            const currentMonth = new Date().getMonth();
+            const currentYear = new Date().getFullYear();
+            
+            // Filter data bulan ini
+            const monthlyData = absensiData.filter(item => {
+                const itemDate = new Date(item.timestamp);
+                return itemDate.getMonth() === currentMonth && itemDate.getFullYear() === currentYear;
+            });
+            
+            // Hitung hari kerja unik
+            const uniqueDays = new Set(monthlyData.map(item => item.tanggal));
+            const totalHariKerja = uniqueDays.size;
+            
+            // Hitung total jam kerja dengan lebih akurat
+            let totalJamKerja = 0;
+            let hariDenganJamKerjaValid = 0;
+            
+            uniqueDays.forEach(day => {
+                const dayData = monthlyData.filter(item => item.tanggal === day);
+                const masuk = dayData.find(item => item.jenis === 'masuk');
+                const pulang = dayData.find(item => item.jenis === 'pulang');
+                
+                if (masuk && pulang) {
+                    // Parse waktu dengan format yang benar
+                    const [jamMasuk, menitMasuk] = masuk.waktu.split(':').map(Number);
+                    const [jamPulang, menitPulang] = pulang.waktu.split(':').map(Number);
+                    
+                    let totalMenitMasuk = jamMasuk * 60 + menitMasuk;
+                    let totalMenitPulang = jamPulang * 60 + menitPulang;
+                    
+                    // Handle jika pulang melewati tengah malam
+                    if (totalMenitPulang < totalMenitMasuk) {
+                        totalMenitPulang += 24 * 60; // tambah 24 jam
+                    }
+                    
+                    const selisihMenit = totalMenitPulang - totalMenitMasuk;
+                    const jamKerja = selisihMenit / 60;
+                    
+                    // Validasi jam kerja masuk akal (0.5 - 16 jam)
+                    if (jamKerja >= 0.5 && jamKerja <= 16) {
+                        totalJamKerja += jamKerja;
+                        hariDenganJamKerjaValid++;
+                        
+                        // Kurangi waktu istirahat jika ada
+                        const istirahatKeluar = dayData.find(item => item.jenis === 'istirahat_keluar');
+                        const istirahatMasuk = dayData.find(item => item.jenis === 'istirahat_masuk');
+                        
+                        if (istirahatKeluar && istirahatMasuk) {
+                            const [jamIstirahatKeluar, menitIstirahatKeluar] = istirahatKeluar.waktu.split(':').map(Number);
+                            const [jamIstirahatMasuk, menitIstirahatMasuk] = istirahatMasuk.waktu.split(':').map(Number);
+                            
+                            const totalMenitIstirahatKeluar = jamIstirahatKeluar * 60 + menitIstirahatKeluar;
+                            const totalMenitIstirahatMasuk = jamIstirahatMasuk * 60 + menitIstirahatMasuk;
+                            
+                            const durasiIstirahat = (totalMenitIstirahatMasuk - totalMenitIstirahatKeluar) / 60;
+                            
+                            if (durasiIstirahat > 0 && durasiIstirahat <= 3) { // maksimal 3 jam istirahat
+                                totalJamKerja -= durasiIstirahat;
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // Update display dengan format yang lebih baik
+            document.getElementById('totalHariKerja').textContent = totalHariKerja;
+            document.getElementById('totalJamKerja').textContent = totalJamKerja.toFixed(1) + ' jam';
+            
+            const rataRataJam = hariDenganJamKerjaValid > 0 ? totalJamKerja / hariDenganJamKerjaValid : 0;
+            document.getElementById('rataRataJam').textContent = rataRataJam.toFixed(1) + ' jam';
+        }
+
+        // Filter riwayat berdasarkan tanggal
+        function filterRiwayat() {
+            const filterDate = document.getElementById('filterTanggal').value;
+            if (!filterDate) {
+                updateRiwayat();
+                return;
+            }
+            
+            const targetDate = new Date(filterDate).toLocaleDateString('id-ID');
+            const filteredData = absensiData.filter(item => item.tanggal === targetDate);
+            
+            const tbody = document.getElementById('riwayatBody');
+            tbody.innerHTML = '';
+            
+            filteredData.forEach(item => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${item.tanggal}</td>
+                    <td>${item.nama}</td>
+                    <td>${item.waktu}</td>
+                    <td><span class="status-badge status-${item.jenis.split('_')[0]}">${getJenisText(item.jenis)}</span></td>
+                    <td>${item.keterangan || '-'}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Export data ke CSV
+        function exportData() {
+            if (absensiData.length === 0) {
+                alert('Tidak ada data untuk di-export!');
+                return;
+            }
+            
+            let csv = 'Tanggal,Nama,Waktu,Jenis Absensi,Keterangan\n';
+            absensiData.forEach(item => {
+                csv += `${item.tanggal},${item.nama},${item.waktu},${getJenisText(item.jenis)},"${item.keterangan || '-'}"\n`;
+            });
+            
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.setAttribute('hidden', '');
+            a.setAttribute('href', url);
+            a.setAttribute('download', `absensi-${new Date().toLocaleDateString('id-ID').replace(/\//g, '-')}.csv`);
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        // Inisialisasi saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', function() {
+            updateRiwayat();
+            updateStatusHariIni();
+            updateStats();
+        });
+    </script>
+</body>
+</html>
